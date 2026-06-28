@@ -1,0 +1,101 @@
+{% extends 'index.html' %}
+
+{% block navbar %}
+    <nav id="navbar" class="navbar nav-menu">
+        <ul>
+            <li><a href="{{url_for('home')}}" class="nav-link scrollto"><i class="bx bx-home"></i> <span>Home</span></a></li>
+            <li><a href="{{url_for('view_data')}}" class="nav-link scrollto"><i class="bx bx-server"></i><span>View Data</span></a></li>
+            <li><a href="{{url_for('algorithm')}}" class="nav-link scrollto"><i class="bx bx-file-blank"></i> <span>Algorithm</span></a></li>
+            <li><a href="{{url_for('prediction')}}" class="nav-link scrollto active"><i class="bx bx-bar-chart"></i> <span>Prediction</span></a></li>
+            <li><a href="{{url_for('graph')}}" class="nav-link scrollto"><i class="bx bx-book-content"></i> <span>Graph</span></a></li>
+            <li><a href="{{url_for('index')}}" class="nav-link scrollto"><i class="bx bx-log-out"></i> <span>LogOut</span></a></li>
+
+        </ul>
+    </nav>
+{% endblock %}
+
+{% block content %}
+
+    <section id="contact" class="contact">
+        <center>
+
+        {% if prediction %}
+            <center>
+              <h2 style="color: green;">Prediction: {{prediction}}</h2><br>
+            </center>
+        {% endif %}
+
+        <div class="section-title">
+            <h2>Prediction</h2>
+        </div>
+        
+        <div class="col-8">
+            <form action="{{url_for('prediction')}}" method="post" role="form" class="info">
+
+            <div class="form-group mt-3">
+                <input style="height: 50px;" type="number" class="form-control" name="Age" step="0.01" placeholder="Age" required>
+            </div><br>
+            
+            <div class="form-group mt-3">
+                <input style="height: 50px;" type="number" class="form-control" name="Number of sexual partners" step="0.01" placeholder="Number of sexual partners" required>
+            </div><br>
+
+            <div class="form-group mt-3">
+                <input style="height: 50px;" type="number" class="form-control" name="First sexual intercourse" step="0.01" placeholder="First sexual intercourse" required>
+            </div><br>
+
+            <div class="form-group mt-3">
+                <input style="height: 50px;" type="number" class="form-control" name="Num of pregnancies" step="0.01" placeholder="Num of pregnancies" required>
+            </div><br>
+
+            <div class="form-group mt-3">
+                <input style="height: 50px;" type="number" class="form-control" name="Smokes" step="0.01" placeholder="Smokes" required>
+            </div><br>
+
+            <div class="form-group mt-3">
+                <input style="height: 50px;" type="number" class="form-control" name="Smokes (years)" step="0.01" placeholder="Smokes (years)" required>
+            </div><br>
+
+            <div class="form-group mt-3">
+                <input style="height: 50px;" type="number" class="form-control" name="Hormonal Contraceptives" step="0.01" placeholder="Hormonal Contraceptives" required>
+            </div><br>
+
+            <div class="form-group mt-3">
+                <input style="height: 50px;" type="number" class="form-control" name="Hormonal Contraceptives (years)" step="0.01" placeholder="Hormonal Contraceptives (years)" required>
+            </div><br>
+
+            <div class="form-group mt-3">
+                <input style="height: 50px;" type="number" class="form-control" name="IUD" step="0.01" placeholder="IUD" required>
+            </div><br>
+
+            <div class="form-group mt-3">
+                <input style="height: 50px;" type="number" class="form-control" name="STDs" step="0.01" placeholder="STDs" required>
+            </div><br>
+
+            <div class="form-group mt-3">
+                <input style="height: 50px;" type="number" class="form-control" name="STDs (number)" step="0.01" placeholder="STDs (number)" required>
+            </div><br>
+
+            <div class="form-group mt-3">
+                <input style="height: 50px;" type="number" class="form-control" name="STDs:condylomatosis" step="0.01" placeholder="STDs:condylomatosis" required>
+            </div><br>
+
+            <div class="form-group mt-3">
+                <input style="height: 50px;" type="number" class="form-control" name="STDs:vulvo-perineal condylomatosis" step="0.01" placeholder="STDs:vulvo-perineal condylomatosis" required>
+            </div><br>
+
+            <div class="form-group mt-3">
+                <input style="height: 50px;" type="number" class="form-control" name="Hinselmann" step="0.01" placeholder="Hinselmann" required>
+            </div><br>
+
+            <div class="form-group mt-3">
+                <input style="height: 50px;" type="number" class="form-control" name="Schiller" step="0.01" placeholder="Schiller" required>
+            </div><br>
+            
+            <div class="text-center"><button style="height: 50px; width: 300px;" type="submit" class="btn btn-primary">Submit</button></div>
+            </form>
+        </div>
+        </center>
+    </section>
+        
+{% endblock %}
